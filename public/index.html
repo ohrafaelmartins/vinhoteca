@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Avaliação de Vinhos</title>
+  <style>
+    :root {
+      --vinho: #6d1b38;
+      --vinho-escuro: #4a1126;
+      --vinho-claro: #9b2f55;
+      --fundo: #f7f3f5;
+      --card: #ffffff;
+      --texto: #2b1b24;
+      --texto-suave: #7a6670;
+      --borda: #e6dade;
+      --ok: #2e7d4f;
+      --medio: #b7791f;
+      --baixo: #a33a3a;
+      --raio: 14px;
+      --sombra: 0 1px 2px rgba(74, 17, 38, .06), 0 4px 16px rgba(74, 17, 38, .06);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--fundo);
+      color: var(--texto);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--vinho-escuro), var(--vinho) 60%, var(--vinho-claro));
+      color: #fff;
+      padding: 28px 24px;
+      box-shadow: var(--sombra);
+    }
+    .topo { max-width: 960px; margin: 0 auto; }
+    header h1 { margin: 0; font-size: 1.6rem; font-weight: 700; letter-spacing: -.01em; }
+    header p { margin: 4px 0 0; opacity: .8; font-size: .95rem; }
+
+    main {
+      max-width: 960px;
+      margin: -28px auto 48px;
+      padding: 0 16px;
+      display: grid;
+      gap: 24px;
+    }
+
+    .painel {
+      background: var(--card);
+      border-radius: var(--raio);
+      padding: 24px;
+      box-shadow: var(--sombra);
+      border: 1px solid var(--borda);
+    }
+
+    h2 {
+      margin: 0 0 18px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--vinho-escuro);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    label {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: .85rem;
+      font-weight: 600;
+      color: var(--texto-suave);
+    }
+    .full { grid-column: 1 / -1; }
+
+    input, textarea {
+      font: inherit;
+      font-weight: 400;
+      color: var(--texto);
+      background: #fdfbfc;
+      padding: 10px 12px;
+      border: 1px solid var(--borda);
+      border-radius: 10px;
+      transition: border-color .15s, box-shadow .15s, background .15s;
+    }
+    input:hover, textarea:hover { border-color: #d3c2ca; }
+    input:focus, textarea:focus {
+      outline: none;
+      background: #fff;
+      border-color: var(--vinho-claro);
+      box-shadow: 0 0 0 4px rgba(155, 47, 85, .15);
+    }
+    textarea { min-height: 110px; resize: vertical; }
+
+    .rodape-form {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 18px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      font: inherit;
+      font-weight: 600;
+      background: var(--vinho);
+      color: #fff;
+      border: 0;
+      padding: 11px 22px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background .15s, transform .05s;
+    }
+    button:hover { background: var(--vinho-claro); }
+    button:active { transform: translateY(1px); }
+    button:focus-visible { outline: 3px solid rgba(155, 47, 85, .35); outline-offset: 2px; }
+
+    .msg { color: var(--baixo); font-size: .9rem; font-weight: 600; min-height: 1.2em; }
+
+    .lista { display: grid; gap: 14px; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--borda);
+      border-left: 5px solid var(--cor, var(--vinho-claro));
+      border-radius: var(--raio);
+      padding: 18px 20px;
+      box-shadow: var(--sombra);
+      transition: transform .15s, box-shadow .15s;
+    }
+    .card:hover { transform: translateY(-2px); box-shadow: 0 2px 4px rgba(74,17,38,.08), 0 10px 24px rgba(74,17,38,.10); }
+    .card.alta { --cor: var(--ok); }
+    .card.media { --cor: var(--medio); }
+    .card.baixa { --cor: var(--baixo); }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    .card h3 { margin: 0; font-size: 1.1rem; font-weight: 700; }
+    .meta {
+      color: var(--texto-suave);
+      font-size: .85rem;
+      margin-top: 2px;
+    }
+
+    .nota {
+      flex-shrink: 0;
+      min-width: 64px;
+      text-align: center;
+      padding: 8px 10px;
+      border-radius: 12px;
+      background: var(--cor, var(--vinho));
+      color: #fff;
+      font-weight: 700;
+      font-size: 1.15rem;
+      line-height: 1;
+    }
+    .nota small { display: block; font-size: .7rem; font-weight: 500; opacity: .85; margin-top: 3px; }
+
+    .texto {
+      margin: 14px 0 0;
+      white-space: pre-wrap;
+      line-height: 1.6;
+      color: #4a3a42;
+      font-size: .95rem;
+    }
+
+    .acoes { margin-top: 14px; display: flex; justify-content: flex-end; }
+
+    .btn-excluir {
+      background: transparent;
+      color: var(--baixo);
+      border: 1px solid #efd0d0;
+      padding: 6px 12px;
+      font-size: .8rem;
+    }
+    .btn-excluir:hover { background: #fdecec; color: var(--baixo); }
+
+    .vazio {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--texto-suave);
+      border: 2px dashed var(--borda);
+      border-radius: var(--raio);
+    }
+    .vazio strong { display: block; font-size: 1.6rem; margin-bottom: 6px; }
+
+    footer {
+      text-align: center;
+      color: var(--texto-suave);
+      font-size: .8rem;
+      padding-bottom: 32px;
+    }
+
+    @media (max-width: 640px) {
+      header { padding: 22px 16px; }
+      header h1 { font-size: 1.3rem; }
+      .painel { padding: 18px; }
+      .grid { grid-template-columns: 1fr; }
+      .rodape-form button { width: 100%; }
+      .card-top { align-items: flex-start; }
+      .nota { min-width: 56px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="topo">
+      <h1>🍷 Avaliação de Vinhos</h1>
+      <p>Anote suas degustações, notas e impressões.</p>
+    </div>
+  </header>
+
+  <main>
+    <form id="form" class="painel">
+      <h2>Nova avaliação</h2>
+      <div class="grid">
+        <label>Nome do vinho
+          <input name="nome" required placeholder="Ex.: Malbec Reserva">
+        </label>
+        <label>Marca / vinícola
+          <input name="marca" placeholder="Ex.: Catena Zapata">
+        </label>
+        <label>Quando provou
+          <input type="date" name="quando" required>
+        </label>
+        <label>Nota (0 a 10)
+          <input type="number" name="nota" min="0" max="10" step="0.5" required placeholder="0 a 10">
+        </label>
+        <label>Local de compra
+          <input name="local" placeholder="Ex.: Supermercado X, Adega Y">
+        </label>
+        <label>Valor pago (R$)
+          <input type="number" name="valor" min="0" step="0.01" placeholder="0,00">
+        </label>
+        <label class="full">Texto avaliativo
+          <textarea name="texto" placeholder="Aromas, sabor, acidez, taninos, final de boca..."></textarea>
+        </label>
+      </div>
+      <div class="rodape-form">
+        <div class="msg" id="msg"></div>
+        <button type="submit">Salvar avaliação</button>
+      </div>
+    </form>
+
+    <section>
+      <h2>Avaliações</h2>
+      <div id="lista" class="lista"></div>
+    </section>
+  </main>
+
+  <footer>Vinhoteca · Avaliação de Vinhos</footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

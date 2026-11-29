@@ -1,0 +1,18 @@
+{
+  "name": "vinhoteca",
+  "version": "1.0.0",
+  "description": "Cadastre os vinhos que você compra e experimenta, com nota e impressões. Banco em JSON, sem dependências.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": ["vinho", "wine", "avaliacao", "json", "nodejs"],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ohrafaelmartins/vinhoteca.git"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
