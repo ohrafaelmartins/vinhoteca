@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Avaliação de Vinhos</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <style>
     :root {
       --vinho: #6d1b38;
@@ -35,31 +36,31 @@
     header {
       background: linear-gradient(135deg, var(--vinho-escuro), var(--vinho) 60%, var(--vinho-claro));
       color: #fff;
-      padding: 28px 24px;
+      padding: 42px 32px 68px;
       box-shadow: var(--sombra);
     }
-    .topo { max-width: 960px; margin: 0 auto; }
-    header h1 { margin: 0; font-size: 1.6rem; font-weight: 700; letter-spacing: -.01em; }
-    header p { margin: 4px 0 0; opacity: .8; font-size: .95rem; }
+    .topo { max-width: 960px; margin: 0 auto; display: grid; gap: 10px; }
+    header h1 { margin: 0; font-size: 1.9rem; font-weight: 700; letter-spacing: -.01em; }
+    header p { margin: 0; opacity: .85; font-size: 1rem; }
 
     main {
       max-width: 960px;
-      margin: -28px auto 48px;
+      margin: -48px auto 56px;
       padding: 0 16px;
       display: grid;
-      gap: 24px;
+      gap: 32px;
     }
 
     .painel {
       background: var(--card);
       border-radius: var(--raio);
-      padding: 24px;
+      padding: 32px;
       box-shadow: var(--sombra);
       border: 1px solid var(--borda);
     }
 
     h2 {
-      margin: 0 0 18px;
+      margin: 0 0 24px;
       font-size: 1.05rem;
       font-weight: 700;
       color: var(--vinho-escuro);
@@ -71,7 +72,7 @@
     .grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 16px;
+      gap: 22px 20px;
     }
 
     label {
@@ -86,10 +87,11 @@
 
     input, textarea {
       font: inherit;
+      font-size: 16px;
       font-weight: 400;
       color: var(--texto);
       background: #fdfbfc;
-      padding: 10px 12px;
+      padding: 12px 14px;
       border: 1px solid var(--borda);
       border-radius: 10px;
       transition: border-color .15s, box-shadow .15s, background .15s;
@@ -108,7 +110,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      margin-top: 18px;
+      margin-top: 26px;
       flex-wrap: wrap;
     }
 
@@ -129,14 +131,19 @@
 
     .msg { color: var(--baixo); font-size: .9rem; font-weight: 600; min-height: 1.2em; }
 
-    .lista { display: grid; gap: 14px; }
+    .busca { margin-bottom: 22px; }
+    .busca label { margin-bottom: 10px; }
+    .busca input { width: 100%; }
+    .busca input::placeholder { color: #a99aa2; }
+
+    .lista { display: grid; gap: 20px; }
 
     .card {
       background: var(--card);
       border: 1px solid var(--borda);
       border-left: 5px solid var(--cor, var(--vinho-claro));
       border-radius: var(--raio);
-      padding: 18px 20px;
+      padding: 24px 26px;
       box-shadow: var(--sombra);
       transition: transform .15s, box-shadow .15s;
     }
@@ -208,17 +215,70 @@
     }
 
     @media (max-width: 640px) {
-      header { padding: 22px 16px; }
-      header h1 { font-size: 1.3rem; }
-      .painel { padding: 18px; }
-      .grid { grid-template-columns: 1fr; }
+      header { padding: 30px 20px 56px; }
+      header h1 { font-size: 1.45rem; }
+      main { margin-top: -40px; gap: 28px; }
+      .painel { padding: 22px; }
+      .grid { grid-template-columns: 1fr; gap: 18px; }
+      .card { padding: 20px; }
       .rodape-form button { width: 100%; }
       .card-top { align-items: flex-start; }
       .nota { min-width: 56px; }
     }
 
+    @media (max-width: 640px) {
+      .card-top { flex-wrap: wrap; }
+      .nota { display: flex; align-items: baseline; gap: 4px; }
+      .nota small { margin-top: 0; }
+    }
+
+    @media (max-width: 430px) {
+      header { padding: 26px 18px 52px; }
+      header h1 { font-size: 1.35rem; }
+      main { margin-top: -44px; margin-bottom: 40px; padding: 0 12px; gap: 24px; }
+      .painel { padding: 18px; }
+      h2 { font-size: 1rem; margin-bottom: 18px; }
+      .grid { gap: 16px; }
+      .rodape-form { margin-top: 20px; }
+      .busca { margin-bottom: 18px; }
+      .lista { gap: 16px; }
+      .card { padding: 18px; border-left-width: 4px; }
+      .card h3 { font-size: 1rem; }
+      .meta { font-size: .8rem; }
+      .texto { font-size: .9rem; }
+      .btn-excluir { padding: 9px 14px; }
+      .vazio { padding: 30px 16px; }
+      .acoes { margin-top: 18px; }
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(43, 27, 36, .55);
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      z-index: 10;
+    }
+    .modal[hidden] { display: none; }
+    .modal-card {
+      background: #fff;
+      border-radius: var(--raio);
+      padding: 24px;
+      width: min(360px, 100%);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, .2);
+    }
+    .modal-card h3 { margin: 0 0 8px; font-size: 1.1rem; }
+    .modal-card p { margin: 0 0 20px; color: var(--texto-suave); font-size: .9rem; }
+    .modal-acoes { display: flex; gap: 12px; }
+    .modal-acoes button { flex: 1; }
+    .btn-cancelar { background: #f0e9ed; color: var(--texto); }
+    .btn-cancelar:hover { background: #e6dade; }
+    .btn-confirmar { background: var(--baixo); }
+    .btn-confirmar:hover { background: #c43a32; }
+
     @media (prefers-reduced-motion: reduce) {
-      * { transition: none !important; }
+      *, *:hover { transition: none !important; transform: none !important; }
     }
   </style>
 </head>
@@ -239,6 +299,9 @@
         </label>
         <label>Marca / vinícola
           <input name="marca" placeholder="Ex.: Catena Zapata">
+        </label>
+        <label>Tipo de uva
+          <input name="uva" placeholder="Ex.: Malbec, Cabernet Sauvignon">
         </label>
         <label>Quando provou
           <input type="date" name="quando" required>
@@ -264,11 +327,26 @@
 
     <section>
       <h2>Avaliações</h2>
+      <div class="busca">
+        <label for="pesquisa">Pesquisar por nome, marca ou uva</label>
+        <input id="pesquisa" type="search" placeholder="Digite para filtrar..." autocomplete="off">
+      </div>
       <div id="lista" class="lista"></div>
     </section>
   </main>
 
   <footer>Vinhoteca · Avaliação de Vinhos</footer>
+
+  <div id="modal" class="modal" hidden>
+    <div class="modal-card">
+      <h3>Excluir avaliação?</h3>
+      <p>Esta ação não pode ser desfeita.</p>
+      <div class="modal-acoes">
+        <button type="button" id="cancelar-excluir" class="btn-cancelar">Cancelar</button>
+        <button type="button" id="confirmar-excluir" class="btn-confirmar">Excluir</button>
+      </div>
+    </div>
+  </div>
 
   <script src="app.js"></script>
 </body>

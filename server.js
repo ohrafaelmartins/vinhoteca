@@ -10,6 +10,7 @@ const ID_ROUTE = /^\/api\/avaliacoes\/([\w-]+)$/;
 const TYPES = {
   '.html': 'text/html; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8',
+  '.svg': 'image/svg+xml',
   '.css': 'text/css; charset=utf-8',
 };
 
@@ -73,6 +74,7 @@ function montarAvaliacao(b, nota, valor) {
     id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
     nome: textoLimpo(b.nome),
     marca: textoLimpo(b.marca),
+    uva: textoLimpo(b.uva),
     local: textoLimpo(b.local),
     valor,
     quando: textoLimpo(b.quando).slice(0, 10) || dataDeHoje(),

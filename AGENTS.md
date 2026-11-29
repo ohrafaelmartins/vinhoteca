@@ -88,7 +88,7 @@ Pare o servidor ao terminar os testes.
 
 ## Dados do modelo
 
-Cada avaliação tem: `id`, `nome`, `marca`, `local`, `valor` (número ou `null`),
+Cada avaliação tem: `id`, `nome`, `marca`, `uva`, `local`, `valor` (número ou `null`),
 `quando` (AAAA-MM-DD), `nota` (0 a 10), `texto`, `criadoEm` (ISO).
 
 Para mudar esses campos, atualize em conjunto: `montarAvaliacao` e validações

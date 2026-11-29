@@ -2,7 +2,8 @@
 
 Aplicação simples para cadastrar os vinhos que você costuma comprar e os que experimenta, com nota e impressões de cada degustação.
 
-- Nome, marca / vinícola, local de compra, valor pago, data, nota (0 a 10) e texto avaliativo
+- Nome, marca / vinícola, tipo de uva, local de compra, valor pago, data, nota (0 a 10) e texto avaliativo
+- Busca em tempo real por nome, marca ou tipo de uva
 - Banco de dados em arquivo JSON, sem banco externo
 - Sem dependências npm: só Node.js
 - Interface responsiva, cards coloridos pela nota
@@ -57,7 +58,7 @@ Exemplo:
 ```bash
 curl -X POST http://localhost:3000/api/avaliacoes \
   -H 'Content-Type: application/json' \
-  -d '{"nome":"Malbec Reserva","marca":"Exemplo","local":"Mercado","valor":89.9,"quando":"2026-11-29","nota":8.5,"texto":"Frutado e encorpado"}'
+  -d '{"nome":"Malbec Reserva","marca":"Exemplo","uva":"Malbec","local":"Mercado","valor":89.9,"quando":"2026-11-29","nota":8.5,"texto":"Frutado e encorpado"}'
 ```
 
 ## Estrutura
